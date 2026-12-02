@@ -216,9 +216,10 @@
    },
    {
      sku: "2634",
-@@ -749,7 +749,7 @@
+@@ -749,8 +749,8 @@
      imgBees: "https://cms-prod.global.ssl.fastly.net/media/07-10-2025-upload-b18dbe04.png",
-     imgCrudo: "https://braze-images.com/appboy/communication/assets/image_assets/images/69c69ab633a76100639dc76d/original.png?1774623414",
+-    imgCrudo: "https://braze-images.com/appboy/communication/assets/image_assets/images/69c69ab633a76100639dc76d/original.png?1774623414",
++    imgCrudo: "https://braze-images.com/appboy/communication/assets/image_assets/images/69c69abd24ce570063e39e2c/original.png?1774623421",
      deeplink: "https://mybees.com.co/products?id=c3N2ZFdXT2tSYVMvOUFQUWlpeEhTZz09OzAwMDAwMDAwMDAwMDAwMjYzNA==",
 -    deeplinkBrand: "https://mybees.com.co/brands?brandId=650471efac089152eb40d02c",
 +    deeplinkBrand: "https://mybees.com.co/brands?brandId=5fc7033c0001f40ce185c6f3",
