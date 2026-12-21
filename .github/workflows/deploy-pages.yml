@@ -36,7 +36,26 @@ jobs:
 
       - name: Apply TaxoTool updates
         working-directory: app/taxotool_bees_src
-        run: git apply ../../patches/taxotool-consolidated-clean.patch
+        run: |
+          git apply ../../patches/taxotool-consolidated-clean.patch
+          cp ../../patches/BriefBuilder.tsx src/BriefBuilder.tsx
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('src/App.tsx')
+          s=p.read_text()
+          s='import BriefBuilder from "./BriefBuilder";\n'+s
+          anchor='const [selectedFormats, setSelectedFormats] = useState<string[]>([]);'
+          assert anchor in s
+          s=s.replace(anchor,anchor+'\n  const [briefOpen, setBriefOpen] = useState(false);',1)
+          anchor='Guardar .TXT\n            </button>'
+          assert anchor in s
+          s=s.replace(anchor,anchor+'\n            <button onClick={() => setBriefOpen(true)} className="px-4 py-2 rounded-xl bg-[#1A1A1A] text-[#FFD100] border border-[#FFD100] flex items-center gap-2 text-xs font-bold">Generar Brief</button>',1)
+          anchor='{/* Footer */}'
+          assert anchor in s
+          s=s.replace(anchor,'''{briefOpen && <BriefBuilder channels={selectedFormats} canvas={selectedFormats.length > 1 || isX2} taxonomy={taxonomy} tags={brazeTags.map(t=>t.text)} start={startDate} end={endDate} ids={skus.filter(Boolean)} base={`CO_#${taskNumber || "0000"}_${(campaignType || "NA").toUpperCase().replace(/\\s+/g,"-")}_${campaignName.trim().replace(/\\s+/g,"-").toUpperCase() || "SIN-NOMBRE"}_${getDateFormattedMMM(startDate)}`} commercial={primaryObjective === "commercial"} summary={generateSummary()} liquid={liquidCode} close={()=>setBriefOpen(false)}/> }
+          '''+anchor,1)
+          p.write_text(s)
+          PY
 
       - name: Setup Node
         uses: actions/setup-node@v4
